@@ -1,0 +1,21 @@
+name: CI - Validar HTML
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Verificar arquivos obrigatórios
+        run: |
+          echo "Verificando arquivos do projeto..."
+          test -f index.html && echo "✅ index.html encontrado" || (echo "❌ index.html não encontrado" && exit 1)
+          test -f style.css && echo "✅ style.css encontrado" || (echo "❌ style.css não encontrado" && exit 1)
+          echo "✅ Todos os arquivos verificados com sucesso!"
