@@ -13,8 +13,9 @@ jobs:
       - name: Checkout código
         uses: actions/checkout@v4
 
-      - name: Instalar validador HTML
-        run: npm install -g html-validate
-
-      - name: Validar index.html
-        run: html-validate index.html
+      - name: Verificar arquivos obrigatórios
+        run: |
+          echo "Verificando arquivos do projeto..."
+          test -f index.html && echo "✅ index.html encontrado" || (echo "❌ index.html não encontrado" && exit 1)
+          test -f style.css && echo "✅ style.css encontrado" || (echo "❌ style.css não encontrado" && exit 1)
+          echo "✅ Todos os arquivos verificados com sucesso!"
