@@ -78,7 +78,7 @@ nav a:hover {
 .btn {
   display: inline-block;
   padding: 0.7rem 1.8rem;
-  background: #7c3aed;
+  background: #6d28d9;
   color: #fff;
   border-radius: 8px;
   text-decoration: none;
@@ -120,7 +120,7 @@ p {
 .card {
   background: #161616;
   border: 1px solid #2a2a2a;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 1.5rem;
   transition: border-color 0.2s;
 }
