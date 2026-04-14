@@ -1,0 +1,21 @@
+name: Alertas - Discord
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notificar Discord
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: ${{ job.status }}
+          title: "portfolio-pucpr"
+          description: "Nova atualização no repositório!"
+          color: 0x7c3aed
+          username: GitHub Actions
